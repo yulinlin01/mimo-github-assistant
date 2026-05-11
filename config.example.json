@@ -1,0 +1,8 @@
+{
+    "mimo_api_key": "YOUR_MIMO_API_KEY",
+    "mimo_api_base": "https://api.xiaomimimo.com/v1",
+    "mimo_model": "MiMo-V2.5-Pro",
+    "github_token": "YOUR_GITHUB_TOKEN",
+    "max_tokens": 4096,
+    "temperature": 0.3
+}

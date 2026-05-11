@@ -12,7 +12,8 @@ class GitHubClient:
     def __init__(self, token: str = ""):
         self.session = requests.Session()
         self.session.headers["Accept"] = "application/vnd.github.v3+json"
-        if token:
+        self.session.headers["User-Agent"] = "MiMo-GitHub-Assistant/1.0"
+        if token and token != "YOUR_GITHUB_TOKEN":
             self.session.headers["Authorization"] = f"token {token}"
     
     def get_repo(self, repo: str) -> dict:

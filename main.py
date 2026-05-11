@@ -34,6 +34,10 @@ def load_config() -> dict:
     config["mimo_api_key"] = os.environ.get("MIMO_API_KEY", config.get("mimo_api_key", ""))
     config["github_token"] = os.environ.get("GITHUB_TOKEN", config.get("github_token", ""))
     
+    if not config["github_token"] or config["github_token"] == "YOUR_GITHUB_TOKEN":
+        print("⚠️  未配置 GitHub Token，API 调用受限（每小时 60 次）")
+        config["github_token"] = ""
+    
     if not config["mimo_api_key"] or config["mimo_api_key"] == "YOUR_MIMO_API_KEY":
         print("⚠️  未配置 MiMo API Key，将使用本地分析模式（无 AI 增强）")
         config["mimo_api_key"] = ""
